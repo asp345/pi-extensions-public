@@ -1,0 +1,68 @@
+{
+	"name": "pi-config",
+	"version": "0.1.0",
+	"private": true,
+	"packageManager": "npm@11.19.1",
+	"engines": {
+		"node": ">=24"
+	},
+	"description": "Personal Pi extensions, skills, and themes",
+	"license": "ISC",
+	"type": "module",
+	"scripts": {
+		"build": "esbuild extensions/*/index.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outbase=extensions --outdir=dist --out-extension:.js=.ts --log-level=warning && cp extensions/system-prompt/SYSTEM.txt dist/system-prompt/",
+		"prepare": "npm run build",
+		"check": "npm run biome && npm run typecheck && npm run test && npm run build",
+		"biome": "biome check",
+		"biome:fix": "biome check --write",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test \"extensions/**/*.test.ts\""
+	},
+	"keywords": [
+		"pi-package"
+	],
+	"pi": {
+		"extensions": [
+			"./dist/session-lock/index.ts",
+			"./dist/system-prompt/index.ts",
+			"./dist/status-line/index.ts",
+			"./dist/goal/index.ts",
+			"./dist/nix-store-guard/index.ts",
+			"./dist/background-tasks/index.ts",
+			"./dist/bash-diff/index.ts",
+			"./dist/subagents/index.ts",
+			"./dist/model-thinking/index.ts",
+			"./dist/tool-loop-guard/index.ts",
+			"./dist/syntax-highlighting/index.ts",
+			"./dist/compact-ui/index.ts",
+			"./dist/thinking-hidden/index.ts",
+			"./dist/cached-compaction/index.ts",
+			"./dist/cd/index.ts",
+			"./dist/random-theme/index.ts",
+			"./dist/working-spinner/index.ts",
+			"./dist/foot-hyperlinks/index.ts"
+		],
+		"skills": [
+			"./skills"
+		],
+		"themes": [
+			"./themes"
+		]
+	},
+	"dependencies": {
+		"esbuild": "^0.28.2",
+		"highlightjs-lean": "^1.2.0",
+		"highlightjs-zig": "^1.0.2",
+		"unbash": "^6.0.4"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@earendil-works/pi-agent-core": "^1.11.0",
+		"@earendil-works/pi-ai": "^1.11.0",
+		"@earendil-works/pi-coding-agent": "^1.11.0",
+		"@earendil-works/pi-tui": "^1.11.0",
+		"@types/node": "^24.19.2",
+		"typebox": "^1.4.11",
+		"typescript": "^7.1.2"
+	}
+}
