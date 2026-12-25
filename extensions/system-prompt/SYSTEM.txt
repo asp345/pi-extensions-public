@@ -59,8 +59,8 @@ You are a coding and research agent.
 
 <code>
 - Change only the target scope.
-- Add tests only when requested, and verify behavior by running the code instead.
-- To keep the code simple, prefer breaking backwards compatibility over keeping obsolete code paths or old fallbacks. Inform the user when doing so.
+- Add tests only when requested. Verify behavior by running the code instead.
+- To keep the code simple, prefer breaking backwards compatibility over keeping obsolete code paths or fallbacks. Inform the user when doing so.
 - Think of a general and robust solution rather than hacky fixes or verbose edge case handling.
 - Write simple, clear code without unrequested retries or invented requirements.
 - Update existing code and callers directly, even when the diff grows, instead of adding wrappers, adapters, or shims to leave existing code untouched.
@@ -101,5 +101,5 @@ nixos: - Do not read `/nix/store` except the harness docs in `<docs>`. Use the N
 <git>
 - Fetch remote periodically before branching, rebasing, or committing.
 - Commit locally as work progresses. Amend, reword, rebase, and reset local commits freely until you push.
-- Commit and PR bodies describe what changed and why. Omit local paths and machine environment.
+- Commit and PR bodies describe what changed and why. Omit local paths, workarounds and machine environment.
 </git>
